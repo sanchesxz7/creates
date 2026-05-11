@@ -7,16 +7,23 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import LogoMarquee from "@/components/LogoMarquee";
 import SocialProof from "@/components/SocialProof";
+import AnimatedChart from "@/components/AnimatedChart";
 import Services from "@/components/Services";
 import Method from "@/components/Method";
 import Process from "@/components/Process";
 import Portfolio from "@/components/Portfolio";
+import VipLive from "@/components/VipLive";
+import Team from "@/components/Team";
 import About from "@/components/About";
 import FAQ from "@/components/FAQ";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import StickyWhatsAppMobile from "@/components/StickyWhatsAppMobile";
+import ExitIntent from "@/components/ExitIntent";
 import ThankYou from "@/pages/ThankYou";
+import CaseStudy from "@/pages/CaseStudy";
+import Blog from "@/pages/Blog";
 
 function useLenis() {
   useEffect(() => {
@@ -51,16 +58,21 @@ function Landing() {
         <Hero />
         <LogoMarquee />
         <SocialProof />
+        <AnimatedChart />
         <Services />
         <Method />
         <Process />
         <Portfolio />
+        <VipLive />
+        <Team />
         <About />
         <FAQ />
         <FinalCTA />
       </main>
       <Footer />
       <WhatsAppFloat />
+      <StickyWhatsAppMobile />
+      <ExitIntent />
     </div>
   );
 }
@@ -71,6 +83,8 @@ function App() {
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/obrigado" element={<ThankYou />} />
+        <Route path="/cases/:slug" element={<CaseStudy />} />
+        <Route path="/blog" element={<Blog />} />
       </Routes>
     </BrowserRouter>
   );

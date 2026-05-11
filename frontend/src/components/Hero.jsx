@@ -376,7 +376,7 @@ export default function Hero() {
               <a
                 href="#contato"
                 data-testid="hero-cta-primary"
-                className="magnetic-btn glow-cta inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-sgs-green text-[#04231b] font-semibold hover:scale-[1.03] transition"
+                className="cta-primary group inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-[#04231b] font-semibold"
               >
                 <MessageCircle className="w-4 h-4" />
                 Falar com Consultor
@@ -384,7 +384,7 @@ export default function Hero() {
               <a
                 href="#contato"
                 data-testid="hero-cta-secondary"
-                className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/15 text-white bg-white/[0.03] hover:bg-white/[0.07] transition"
+                className="cta-secondary group inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold"
               >
                 Solicitar Acesso à Plataforma
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />

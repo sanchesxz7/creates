@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
+import ComingSoonModal from "./ComingSoonModal";
 import { fadeInUp, staggerContainer, viewportOnce } from "../lib/animations";
 
 const FILTERS = [
@@ -15,22 +16,22 @@ const FILTERS = [
 
 const PROJECTS = [
   {
-    title: "Aurora — Plataforma E-commerce",
+    title: "Angel Doces — Ecossistema Digital",
     cat: "Web",
     metric: "+312% vendas",
-    color: "from-blue-500 via-purple-500 to-pink-500",
+    color: "from-blue-500 via-cyan-400 to-pink-400",
   },
   {
-    title: "Helix — App de Telemedicina",
-    cat: "Mobile",
-    metric: "98% retenção D30",
-    color: "from-emerald-400 via-cyan-500 to-blue-500",
-  },
-  {
-    title: "Vertex — Funil EdTech",
+    title: "Construfé — Funil B2B",
     cat: "Tráfego",
-    metric: "ROAS 7,4x",
-    color: "from-violet-500 via-fuchsia-500 to-pink-500",
+    metric: "+187% leads",
+    color: "from-cyan-400 via-blue-500 to-indigo-600",
+  },
+  {
+    title: "Top Show — Tráfego + Audiovisual",
+    cat: "Audiovisual",
+    metric: "+20% faturamento",
+    color: "from-red-500 via-rose-500 to-blue-500",
   },
   {
     title: "Pulse — Bot WhatsApp + IA",
@@ -39,10 +40,10 @@ const PROJECTS = [
     color: "from-amber-400 via-orange-500 to-red-500",
   },
   {
-    title: "Stratus — Série de VSLs",
-    cat: "Audiovisual",
-    metric: "CTR 6,1%",
-    color: "from-rose-500 via-pink-500 to-purple-500",
+    title: "Vertex — Funil EdTech",
+    cat: "Mobile",
+    metric: "ROAS 7,4x",
+    color: "from-violet-500 via-fuchsia-500 to-pink-500",
   },
   {
     title: "Forte — Editorial Social",
@@ -54,6 +55,8 @@ const PROJECTS = [
 
 export default function Portfolio() {
   const [filter, setFilter] = useState("Todos");
+  const [open, setOpen] = useState(false);
+  const [selected, setSelected] = useState(null);
   const filtered =
     filter === "Todos" ? PROJECTS : PROJECTS.filter((p) => p.cat === filter);
 
@@ -106,7 +109,7 @@ export default function Portfolio() {
           className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"
         >
           {filtered.map((p, i) => (
-            <motion.article
+            <motion.button
               key={p.title}
               layout
               initial={{ opacity: 0, y: 30 }}
@@ -114,7 +117,11 @@ export default function Portfolio() {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.6, delay: (i % 6) * 0.05 }}
               whileHover={{ y: -6 }}
-              className="group rounded-2xl overflow-hidden border border-white/5 bg-[#0F1729]"
+              onClick={() => {
+                setSelected(p);
+                setOpen(true);
+              }}
+              className="group text-left rounded-2xl overflow-hidden border border-white/5 bg-[#0F1729]"
               data-testid={`project-${i}`}
             >
               <div
@@ -143,10 +150,17 @@ export default function Portfolio() {
                   {p.metric}
                 </div>
               </div>
-            </motion.article>
+            </motion.button>
           ))}
         </motion.div>
       </div>
+
+      <ComingSoonModal
+        open={open}
+        onClose={() => setOpen(false)}
+        title={selected ? `${selected.title.split(" — ")[0]} · Em breve` : "Em breve"}
+        subtitle="A página completa deste projeto está sendo finalizada. Em breve você verá imagens, processo e resultados detalhados aqui."
+      />
     </section>
   );
 }

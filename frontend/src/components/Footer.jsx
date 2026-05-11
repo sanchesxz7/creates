@@ -2,12 +2,12 @@ import {
   Instagram,
   Linkedin,
   Youtube,
-  Twitter,
   Mail,
   Phone,
-  MapPin,
+  MessageCircle,
   Send,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import SgsLogo from "./SgsLogo";
 
 const SERVICES = [
@@ -18,7 +18,17 @@ const SERVICES = [
   "Audiovisual",
   "Social Media",
 ];
-const COMPANY = ["Sobre", "Método", "Cases", "Carreiras", "Blog"];
+const COMPANY = [
+  { label: "Sobre", href: "#sobre" },
+  { label: "Método", href: "#metodo" },
+  { label: "Cases", href: "#cases" },
+  { label: "Equipe", href: "#equipe" },
+  { label: "Blog", to: "/blog" },
+];
+
+const WHATSAPP_URL =
+  "https://wa.me/5511978734770?text=" +
+  encodeURIComponent("Olá! Vim pelo site da Sanches Group System.");
 
 export default function Footer() {
   return (
@@ -43,17 +53,44 @@ export default function Footer() {
             Códigos que escalam negócios. Soluções digitais corporativas para o
             crescimento mensurável.
           </p>
+          <p className="mt-2 text-xs uppercase tracking-wider text-slate-500">
+            Atendimento 100% online · Brasil
+          </p>
           <div className="mt-5 flex items-center gap-2">
-            {[Instagram, Linkedin, Youtube, Twitter].map((Icon, i) => (
-              <a
-                key={i}
-                href="#"
-                aria-label="Rede social"
-                className="w-9 h-9 grid place-items-center rounded-full border border-white/10 text-slate-300 hover:bg-white/5 hover:text-white transition"
-              >
-                <Icon className="w-4 h-4" />
-              </a>
-            ))}
+            <a
+              href="https://instagram.com/sgsystem.oficial"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram @sgsystem.oficial"
+              className="w-9 h-9 grid place-items-center rounded-full border border-white/10 text-slate-300 hover:bg-white/5 hover:text-white transition"
+              data-testid="footer-instagram"
+            >
+              <Instagram className="w-4 h-4" />
+            </a>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+              className="w-9 h-9 grid place-items-center rounded-full border border-white/10 text-slate-300 hover:bg-white/5 hover:text-white transition"
+              data-testid="footer-whatsapp"
+            >
+              <MessageCircle className="w-4 h-4" />
+            </a>
+            <a
+              href="#"
+              aria-label="LinkedIn"
+              className="w-9 h-9 grid place-items-center rounded-full border border-white/10 text-slate-300 hover:bg-white/5 hover:text-white transition"
+            >
+              <Linkedin className="w-4 h-4" />
+            </a>
+            <a
+              href="#"
+              aria-label="YouTube"
+              className="w-9 h-9 grid place-items-center rounded-full border border-white/10 text-slate-300 hover:bg-white/5 hover:text-white transition"
+            >
+              <Youtube className="w-4 h-4" />
+            </a>
           </div>
         </div>
 
@@ -79,13 +116,27 @@ export default function Footer() {
             Empresa
           </div>
           <ul className="space-y-2">
-            {COMPANY.map((s) => (
-              <li key={s}>
-                <a href="#" className="text-slate-300 hover:text-white transition">
-                  {s}
-                </a>
-              </li>
-            ))}
+            {COMPANY.map((s) =>
+              s.to ? (
+                <li key={s.label}>
+                  <Link
+                    to={s.to}
+                    className="text-slate-300 hover:text-white transition"
+                  >
+                    {s.label}
+                  </Link>
+                </li>
+              ) : (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    className="text-slate-300 hover:text-white transition"
+                  >
+                    {s.label}
+                  </a>
+                </li>
+              ),
+            )}
           </ul>
         </div>
 
@@ -94,15 +145,36 @@ export default function Footer() {
             Contato
           </div>
           <ul className="space-y-3 text-slate-300 text-sm">
-            <li className="flex items-start gap-2">
-              <MapPin className="w-4 h-4 text-sgs-blue mt-0.5" /> São Paulo · SP
-              · Brasil
+            <li className="flex items-center gap-2">
+              <Instagram className="w-4 h-4 text-sgs-blue" />
+              <a
+                href="https://instagram.com/sgsystem.oficial"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white transition"
+              >
+                @sgsystem.oficial
+              </a>
             </li>
             <li className="flex items-center gap-2">
-              <Phone className="w-4 h-4 text-sgs-blue" /> +55 (11) 99999-9999
+              <Phone className="w-4 h-4 text-sgs-blue" />
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white transition"
+              >
+                (11) 97873-4770
+              </a>
             </li>
             <li className="flex items-center gap-2">
-              <Mail className="w-4 h-4 text-sgs-blue" /> contato@sanchesgroup.com
+              <Mail className="w-4 h-4 text-sgs-blue" />
+              <a
+                href="mailto:contato@sanchesxz.com.br"
+                className="hover:text-white transition"
+              >
+                contato@sanchesxz.com.br
+              </a>
             </li>
           </ul>
           <form
@@ -112,6 +184,7 @@ export default function Footer() {
             <input
               type="email"
               placeholder="Receber novidades"
+              aria-label="Email para newsletter"
               className="flex-1 bg-white/5 border border-white/10 rounded-full px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-white/30"
             />
             <button
@@ -127,8 +200,8 @@ export default function Footer() {
 
       <div className="container-x mt-12 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
         <div>
-          © {new Date().getFullYear()} Sanches Group System · CNPJ
-          00.000.000/0001-00
+          © {new Date().getFullYear()} Sanches Group System · Todos os direitos
+          reservados
         </div>
         <div className="flex items-center gap-5">
           <a href="#" className="hover:text-white transition">

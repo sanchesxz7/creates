@@ -1,0 +1,46 @@
+{
+  "summary": "Iteration 2 — Frontend-only smoke + flow tests for Sanches Group System landing page + new sections (chart, vip, team, cases reais, modais coming soon, contatos atualizados, sticky/exit-intent, páginas /cases/:slug e /blog). 16/16 verificações passaram após re-teste.",
+  "backend_issues": { "critical": [], "minor": [] },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Footer/VIP side card", "issues": ["Textos com classe Tailwind 'uppercase' (ex.: 'Atendimento 100% online · Brasil', 'Acesso bloqueado') aparecem em CAIXA-ALTA via CSS. Não é bug, mas convém saber para testes (use comparações case-insensitive)."]}
+    ]
+  },
+  "verifications_passed": [
+    "Landing carrega (data-testid=landing)",
+    "section-chart, section-vip, section-team, section-social-proof presentes",
+    "AnimatedChart renderiza SVG com 12 pontos Jan-Dez",
+    "Cases reais com data-testid case-angel-doces (+312%), case-construfe (+187%), case-top-show (+20%)",
+    "Links 'Ver case completo' apontam para /cases/{slug}",
+    "video-thumb-0 abre coming-soon-modal com texto 'Em breve' / 'Em vídeo'",
+    "Portfolio project-0 abre coming-soon-modal",
+    "VIP: estado inicial bloqueado (ACESSO BLOQUEADO + blur-md em vip-feed), vip-demo-toggle desbloqueia (blur removido, botão muda para 'Bloquear demonstração')",
+    "Footer: footer-instagram href contém sgsystem.oficial",
+    "Footer: footer-whatsapp href contém 5511978734770",
+    "Footer: email contato@sanchesxz.com.br presente",
+    "Footer: NÃO contém 'São Paulo'; contém 'Atendimento 100% online · Brasil' (renderizado em CAIXA-ALTA)",
+    "WhatsAppFloat href contém wa.me/5511978734770 (não 5511999999999)",
+    "/cases/angel-doces -> page-case com 'Angel Doces' e '+312%'",
+    "/cases/inexistente -> page-case-notfound com link Voltar",
+    "/blog -> page-blog com 'Em breve'"
+  ],
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "VipLive.jsx (linha ~197): 'animate={unlocked ? { width: `${p.progress}%` } : { width: `${p.progress}%` }}' — ambos os ramos do ternário são idênticos. Provavelmente pretendia animar de 0 -> progress só quando desbloqueado. Não é bug funcional, mas dead code/lógica errada.",
+    "WhatsAppFloat.jsx: comentário desatualizado diz 'User não passou número', mas o número real já está hardcoded. Limpar comentário.",
+    "Lenis emite warnings no console ('container has a non-static position') — inofensivo mas polui console; considerar definir position:relative no container root.",
+    "Componentes grandes: SocialProof.jsx ~313 linhas e VipLive.jsx ~234 linhas. Ainda dentro do limite, mas SocialProof já mistura stats + cases + sparkline + thumbs — candidato a split em (Stats, CasesGrid, VideoThumbs).",
+    "AnimatedChart.jsx: dados estáticos hardcoded — ok para landing, mas ideal expor via prop/config para reuso."
+  ],
+  "updated_files": [],
+  "success_rate": { "backend": "skipped (iter1: 8/8)", "frontend": "100% (16/16 fluxos verificados)" },
+  "test_credentials": "n/a",
+  "seed_data_creation": "nenhum",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend (POST /api/leads) já validado na iteração 1 (test_leads_api.py — 8/8). Frontend agora validado para todas as features pedidas na iteração 2 (cases reais, modais 'Em breve', VIP toggle, AnimatedChart, contatos atualizados, novas rotas /cases/:slug e /blog, WhatsApp number 5511978734770). Exit intent NÃO foi testado automaticamente (apenas carregamento sem erros). Atenção: vários textos do site usam CSS 'text-transform:uppercase' — em playwright, prefira comparações case-insensitive. Smooth scroll Lenis ativo: prefira scrollIntoView({behavior:'instant'}) ou page.evaluate() para posicionar elementos antes de clicar.",
+  "rca of the issue": "n/a — sem bugs encontrados."
+}

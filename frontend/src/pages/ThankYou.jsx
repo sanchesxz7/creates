@@ -50,7 +50,7 @@ export default function ThankYou() {
             <ArrowLeft className="w-4 h-4" /> Voltar ao site
           </Link>
           <a
-            href="https://wa.me/5511999999999"
+            href="https://wa.me/5511978734770"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-sgs-green text-[#04231b] font-semibold hover:scale-[1.03] transition"

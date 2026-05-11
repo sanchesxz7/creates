@@ -1,6 +1,15 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { TrendingUp, Users, BarChart3, Repeat, Quote, Play } from "lucide-react";
+import {
+  TrendingUp,
+  Users,
+  BarChart3,
+  Repeat,
+  Quote,
+  Play,
+} from "lucide-react";
 import CountUp, { useInView } from "./CountUp";
+import ComingSoonModal from "./ComingSoonModal";
 import { fadeInUp, staggerContainer, viewportOnce } from "../lib/animations";
 
 const STATS = [
@@ -24,35 +33,55 @@ const STATS = [
 
 const CASES = [
   {
-    name: "Aurora Moda",
-    sector: "E-commerce de moda",
+    slug: "angel-doces",
+    name: "Angel Doces",
+    sector: "Confeitaria artesanal",
+    logo: "/assets/case_angel.png",
+    logoBg: "#ffffff",
     metric: "+312%",
     metricLabel: "em vendas",
-    period: "em 6 meses",
-    quote: "A SGS reestruturou nosso funil e o ROAS triplicou no terceiro mês.",
-    points: [12, 18, 16, 24, 28, 35, 42, 48, 56, 64, 72, 88],
-    color: "from-emerald-400 to-blue-400",
+    period: "após estruturação completa",
+    quote:
+      "Funil de vendas, ecossistema digital e audiovisual profissional — virou outro negócio.",
+    points: [12, 16, 18, 24, 28, 35, 42, 48, 56, 64, 72, 88],
+    color: "from-blue-400 to-pink-400",
   },
   {
-    name: "Helix Saúde",
-    sector: "Clínicas e telemedicina",
+    slug: "construfe",
+    name: "Construfé",
+    sector: "Indústria e construção",
+    logo: "/assets/case_construfe.png",
+    logoBg: "#0F1729",
     metric: "+187%",
-    metricLabel: "em leads qualificados",
+    metricLabel: "em leads qualificadas e visitas",
     period: "em 90 dias",
-    quote: "Automatizamos triagem e o time comercial fechou em metade do tempo.",
+    quote:
+      "Mais visita na loja, mais orçamento fechado e um time finalmente alinhado.",
     points: [8, 12, 18, 22, 30, 28, 38, 44, 52, 60, 68, 75],
-    color: "from-blue-400 to-purple-400",
+    color: "from-cyan-400 to-blue-500",
   },
   {
-    name: "Vertex Educação",
-    sector: "EdTech B2C",
-    metric: "+5,2x",
+    slug: "top-show",
+    name: "Top Show",
+    sector: "Entretenimento e eventos",
+    logo: "/assets/case_topshow.png",
+    logoBg: "#0a050a",
+    metric: "+20%",
     metricLabel: "no faturamento",
-    period: "em 12 meses",
-    quote: "O método científico da SGS deu previsibilidade que nunca tivemos.",
-    points: [10, 14, 22, 26, 28, 34, 42, 50, 60, 68, 76, 92],
-    color: "from-purple-400 to-pink-400",
+    period: "em 90 dias",
+    quote:
+      "Tráfego pago bem feito + audiovisual de alto impacto trouxeram um novo patamar de público.",
+    points: [40, 42, 44, 48, 50, 52, 54, 56, 58, 60, 62, 64],
+    color: "from-red-500 to-blue-500",
   },
+];
+
+const VIDEO_THUMBS = [
+  { name: "Em breve", role: "Depoimento Angel Doces" },
+  { name: "Em breve", role: "Depoimento Construfé" },
+  { name: "Em breve", role: "Depoimento Top Show" },
+  { name: "Em breve", role: "Depoimento cliente 4" },
+  { name: "Em breve", role: "Depoimento cliente 5" },
 ];
 
 function Sparkline({ points, gradientId }) {
@@ -104,6 +133,14 @@ function Sparkline({ points, gradientId }) {
 }
 
 export default function SocialProof() {
+  const [comingOpen, setComingOpen] = useState(false);
+  const [comingTitle, setComingTitle] = useState("");
+
+  const openComing = (label) => {
+    setComingTitle(label);
+    setComingOpen(true);
+  };
+
   return (
     <section
       id="cases"
@@ -166,31 +203,40 @@ export default function SocialProof() {
                   <div className="mt-2 text-sm text-slate-400 max-w-[180px]">
                     {s.label}
                   </div>
-                  <div className="mt-3 h-[2px] w-16 rounded-full" style={{background:"var(--gradient-signature)"}} />
+                  <div
+                    className="mt-3 h-[2px] w-16 rounded-full"
+                    style={{ background: "var(--gradient-signature)" }}
+                  />
                 </div>
               </motion.div>
             );
           })}
         </div>
 
-        {/* Cases grid */}
+        {/* Cases grid (real clients) */}
         <div className="mt-20 grid md:grid-cols-3 gap-6">
           {CASES.map((c, i) => (
             <motion.article
-              key={i}
+              key={c.slug}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={viewportOnce}
               transition={{ delay: i * 0.1, duration: 0.7 }}
               whileHover={{ y: -6 }}
               className="gradient-border p-6 rounded-2xl"
-              data-testid={`case-${i}`}
+              data-testid={`case-${c.slug}`}
             >
               <div className="flex items-center gap-3 mb-4">
                 <div
-                  className={`w-11 h-11 rounded-xl bg-gradient-to-br ${c.color} grid place-items-center text-[#0a0e1a] font-extrabold`}
+                  className="w-14 h-14 rounded-xl overflow-hidden grid place-items-center shrink-0"
+                  style={{ background: c.logoBg }}
                 >
-                  {c.name.charAt(0)}
+                  <img
+                    src={c.logo}
+                    alt={`Logo ${c.name}`}
+                    className="w-full h-full object-contain"
+                    loading="lazy"
+                  />
                 </div>
                 <div>
                   <div className="text-white font-semibold">{c.name}</div>
@@ -201,7 +247,8 @@ export default function SocialProof() {
                 {c.metric}
               </div>
               <div className="text-slate-400 text-sm">
-                {c.metricLabel} · <span className="font-mono">{c.period}</span>
+                {c.metricLabel} ·{" "}
+                <span className="font-mono">{c.period}</span>
               </div>
               <div className="my-5">
                 <Sparkline points={c.points} gradientId={`grad-${i}`} />
@@ -212,28 +259,27 @@ export default function SocialProof() {
                   "{c.quote}"
                 </p>
               </div>
-              <button className="mt-5 inline-flex items-center gap-1 text-sm text-sgs-green hover:gap-2 transition-all">
+              <a
+                href={`/cases/${c.slug}`}
+                className="mt-5 inline-flex items-center gap-1 text-sm text-sgs-green hover:gap-2 transition-all"
+                data-testid={`case-link-${c.slug}`}
+              >
                 Ver case completo →
-              </button>
+              </a>
             </motion.article>
           ))}
         </div>
 
-        {/* Video testimonials */}
+        {/* Video testimonials → coming soon */}
         <div className="mt-16">
           <h3 className="font-display text-white text-2xl font-bold mb-5 text-center">
             Depoimentos em vídeo
           </h3>
           <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4 scrollbar-hide">
-            {[
-              { name: "Marina Alves", role: "CEO · Aurora Moda" },
-              { name: "Bruno Costa", role: "CMO · Helix Saúde" },
-              { name: "Carla Lima", role: "Founder · Vertex" },
-              { name: "Diego Souza", role: "Head Growth · Pulse" },
-              { name: "Renata Nunes", role: "CRO · Stratus" },
-            ].map((p, i) => (
+            {VIDEO_THUMBS.map((p, i) => (
               <button
                 key={i}
+                onClick={() => openComing("Depoimento em vídeo")}
                 className="snap-center shrink-0 w-[200px] aspect-[9/16] rounded-2xl relative overflow-hidden group"
                 data-testid={`video-thumb-${i}`}
                 style={{
@@ -254,6 +300,13 @@ export default function SocialProof() {
           </div>
         </div>
       </div>
+
+      <ComingSoonModal
+        open={comingOpen}
+        onClose={() => setComingOpen(false)}
+        title={comingTitle || "Em breve"}
+        subtitle="Os depoimentos completos em vídeo estão sendo finalizados. Em breve você poderá assistir tudo por aqui."
+      />
     </section>
   );
 }
