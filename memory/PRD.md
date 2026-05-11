@@ -1,39 +1,48 @@
 # PRD — Sanches Group System Landing Page
 
 ## Problem Statement
-Construir o site institucional da **Sanches Group System** (empresa brasileira de Soluções Digitais Corporativas). Referência V4 Company. Foco total em conversão. Identidade visual própria (azul-noite + gradiente azul/roxo/magenta + verde de CTA). Mobile-first. PT-BR. Animações ricas.
+Site institucional da **Sanches Group System** (Soluções Digitais Corporativas, BR). Referência V4 Company. Foco em conversão, paleta azul-noite + gradient azul/roxo/magenta + verde de CTA, PT-BR, mobile-first, animações ricas.
 
 ## Stack
-- React (CRA) + Tailwind + Framer Motion + Lenis (smooth scroll)
-- FastAPI + MongoDB (backend para leads)
-- shadcn/ui disponível em /app/frontend/src/components/ui
+- React (CRA) + Tailwind + Framer Motion + Lenis
+- FastAPI + MongoDB (captura de leads)
+- shadcn/ui em `/app/frontend/src/components/ui`
 
-## Implementado
-- [x] Hero animado com partículas, mockup glassmorphism com tilt 3D, count-ups e ticker de notificações
-- [x] Logo hexagonal extraído (transparente) — sem texto "Sanches Group System" embutido
-- [x] Navbar sticky com blur, drawer mobile, CTA com glow
-- [x] Marquee infinito de logos
-- [x] Prova social: 4 stats agregados com count-up + 3 cases com sparklines + 5 thumbnails de vídeo
-- [x] Serviços: 6 cards (Web, Mobile, Tráfego, Automação, Audiovisual, Social) com hover lift e gradient borders
-- [x] Método científico: diagrama circular com 4 pilares (Aquisição, Engajamento, Monetização, Retenção) + modal detalhado + typewriter "nunca pare de vender"
-- [x] Como Trabalhamos: timeline vertical com scroll-linked progress (5 etapas)
-- [x] Portfólio: grid filtrável (6 categorias) com hover overlay
-- [x] Sobre/Diferenciais: split layout com colagem
-- [x] FAQ accordion com 8 perguntas
-- [x] CTA Final com formulário (nome, contato, faturamento, msg) que persiste em MongoDB → /obrigado
-- [x] Footer com newsletter, links, contato
-- [x] Botão flutuante WhatsApp com pulse (NÚMERO PLACEHOLDER 5511999999999 — usuário deve trocar)
-- [x] SEO básico (meta tags, OG, schema.org Organization), prefers-reduced-motion, mobile responsive
+## Implementado (Iteração 1)
+- Hero animado (partículas, dashboard glassmorphism com tilt 3D, count-ups, ticker)
+- Navbar sticky + drawer mobile
+- Marquee infinito de logos
+- Prova social com count-ups, cases, sparklines, thumbs de vídeo
+- Serviços (6 cards)
+- Método científico (diagrama circular + modal + typewriter)
+- Como Trabalhamos (timeline scroll-linked)
+- Portfólio filtrável
+- Sobre / FAQ / CTA Final (form → /api/leads → /obrigado)
+- Footer + WhatsApp float
+- Backend POST/GET /api/leads (testing: 8/8 ✅)
 
-## Backend (FastAPI)
-- POST /api/leads — cria lead em MongoDB
-- GET /api/leads — lista leads (admin)
-- GET /api/leads/count — contagem
-- POST /api/status, GET /api/status (legado)
+## Implementado (Iteração 2)
+- **Cases reais com logos**: Angel Doces (+312% vendas), Construfé (+187% leads em 90d), Top Show (+20% faturamento em 90d). Imagens em `public/assets/case_*.png`.
+- **Vídeos de depoimento + cards de Portfólio** abrem `ComingSoonModal` ("Em breve 🚀")
+- **CTA Hero** com nova animação `cta-primary` (gradient fill + glow pulsante) e `cta-secondary` (preenchimento gradient no hover, texto preto)
+- **AnimatedChart** — gráfico de linha Jan-Dez com segmentos verde (subida) / vermelho (queda), área gradiente, tooltips
+- **VIP Live Tracking** — feed de projetos blocado por blur, botão "Solicitar acesso" + "Demo: desbloquear" para revelar barras de progresso animadas
+- **Team** — grid de 6 placeholders (cliente vai fornecer fotos)
+- **Contato atualizado**: Instagram @sgsystem.oficial, WhatsApp (11) 97873-4770 (`5511978734770`), email contato@sanchesxz.com.br, **sem localização física**
+- **ExitIntent** popup (mouseleave top, armado 8s, sessionStorage anti-repeat)
+- **StickyWhatsAppMobile** banner fixo na base no mobile
+- **Páginas**: `/cases/:slug` (CaseStudy com 3 cases) + `/blog` (Em breve)
+- Navbar atualizado: Cases, Equipe, VIP, Contato
 
-## Backlog / Next
-- P1: Trocar número WhatsApp pelo real do cliente
-- P1: Conectar GA4/Pixel/GTM (placeholders prontos no index.html)
-- P2: Adicionar página de cases individual
-- P2: Integração com SendGrid/Resend para notificar lead por e-mail
-- P2: Blog dinâmico (Markdown)
+## Backend
+- POST /api/leads — cria lead (name, contact, revenue, message?, source?)
+- GET /api/leads — lista (desc)
+- GET /api/leads/count
+
+## Próximos passos / Backlog
+- P1: Substituir fotos da Equipe quando o cliente enviar
+- P1: Conectar GA4 / Meta Pixel / GTM (placeholders no `index.html`)
+- P1: Conectar webhook/email (Resend/SendGrid) para notificar leads
+- P2: Estudo de caso completo (imagens, vídeos) por slug
+- P2: Blog dinâmico em Markdown
+- P2: Área VIP real autenticada (login + dashboard por cliente)

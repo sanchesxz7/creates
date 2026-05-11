@@ -1,9 +1,7 @@
 import { motion } from "framer-motion";
 import { MessageCircle } from "lucide-react";
 
-// User pediu link real do WhatsApp mas não passou número.
-// Usamos um número placeholder editável; troque WHATSAPP_NUMBER abaixo.
-const WHATSAPP_NUMBER = "5511978734770"; // (11) 97873-4770
+const WHATSAPP_NUMBER = "5511978734770"; // (11) 97873-4770 — formato E.164 sem +
 const MESSAGE = encodeURIComponent(
   "Olá! Vim pelo site da Sanches Group System e quero falar com um consultor.",
 );

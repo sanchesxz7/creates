@@ -194,7 +194,7 @@ export default function VipLive() {
                     <div className="flex-1 h-2 rounded-full bg-white/5 overflow-hidden">
                       <motion.div
                         initial={{ width: 0 }}
-                        animate={unlocked ? { width: `${p.progress}%` } : { width: `${p.progress}%` }}
+                        animate={{ width: unlocked ? `${p.progress}%` : 0 }}
                         transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
                         className="h-full rounded-full"
                         style={{
