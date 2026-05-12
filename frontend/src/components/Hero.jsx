@@ -311,17 +311,6 @@ export default function Hero() {
         <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-10 items-center">
           {/* Left */}
           <div>
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="eyebrow"
-              data-testid="hero-eyebrow"
-            >
-              <span className="relative inline-block w-2 h-2 rounded-full bg-emerald-400 pulse-dot" />
-              Soluções Digitais Corporativas
-            </motion.div>
-
             <motion.h1
               initial="hidden"
               animate="visible"
@@ -329,7 +318,7 @@ export default function Hero() {
                 hidden: {},
                 visible: { transition: { staggerChildren: 0.06 } },
               }}
-              className="font-display mt-6 font-extrabold text-white leading-[1.02] tracking-tight"
+              className="font-display font-extrabold text-white leading-[1.02] tracking-tight"
               style={{ fontSize: "clamp(40px, 6.2vw, 84px)" }}
               data-testid="hero-headline"
             >
@@ -397,19 +386,28 @@ export default function Hero() {
               transition={{ delay: 1.1, duration: 0.7 }}
               className="mt-7 flex items-center gap-4"
             >
-              <div className="flex -space-x-2">
+              <div className="flex items-center" data-testid="hero-logo-stack">
                 {[
-                  "#3B82F6",
-                  "#8B5CF6",
-                  "#EC4899",
-                  "#10D981",
-                  "#f59e0b",
-                ].map((c, i) => (
-                  <div
-                    key={i}
-                    className="w-9 h-9 rounded-full border-2 border-[#0A0E1A]"
+                  { src: "/assets/case_angel.png", alt: "Angel Doces", bg: "#ffffff" },
+                  { src: "/assets/case_construfe.png", alt: "Construfé", bg: "#0F1729" },
+                  { src: "/assets/case_topshow.png", alt: "Top Show", bg: "#0a050a" },
+                ].map((l, i) => (
+                  <img
+                    key={l.alt}
+                    src={l.src}
+                    alt={l.alt}
+                    width={36}
+                    height={36}
+                    loading="lazy"
                     style={{
-                      background: `linear-gradient(135deg, ${c}, #0A0E1A)`,
+                      width: 36,
+                      height: 36,
+                      borderRadius: "50%",
+                      border: "2px solid #0A0E1A",
+                      marginLeft: i === 0 ? 0 : -10,
+                      objectFit: "contain",
+                      background: l.bg,
+                      zIndex: 10 - i,
                     }}
                   />
                 ))}

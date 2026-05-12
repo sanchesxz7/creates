@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { useInView } from "./CountUp";
 import { fadeInUp, staggerContainer, viewportOnce } from "../lib/animations";
@@ -8,7 +8,7 @@ const MONTHS = [
   "Jul", "Ago", "Set", "Out", "Nov", "Dez",
 ];
 
-// Dados ilustrativos do crescimento médio de clientes (índice 100 = baseline)
+// Crescimento médio dos clientes (índice 100 = baseline)
 const VALUES = [100, 112, 108, 124, 138, 132, 156, 174, 168, 192, 220, 248];
 
 const W = 1100;
@@ -29,17 +29,34 @@ function buildPath(values, w, h, padding) {
 }
 
 export default function AnimatedChart() {
-  const [ref, inView] = useInView({ threshold: 0.25 });
+  const [ref, inView] = useInView({ threshold: 0.4 });
   const pts = useMemo(() => buildPath(VALUES, W, H, PAD), []);
-  const dPath = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`).join(" ");
-  const areaPath = `${dPath} L ${pts[pts.length - 1].x} ${H - PAD.bottom} L ${pts[0].x} ${H - PAD.bottom} Z`;
+  const [revealed, setRevealed] = useState(0); // quantos pontos foram revelados
 
-  // Build per-segment colored polylines for up/down indication
-  const segments = pts.slice(0, -1).map((p, i) => {
-    const next = pts[i + 1];
-    const up = next.v >= p.v;
-    return { p, next, up };
-  });
+  useEffect(() => {
+    if (!inView) return;
+    setRevealed(0);
+    let i = 0;
+    const id = setInterval(() => {
+      i += 1;
+      setRevealed(i);
+      if (i >= VALUES.length) clearInterval(id);
+    }, 220);
+    return () => clearInterval(id);
+  }, [inView]);
+
+  // visible points/segments based on `revealed`
+  const visiblePts = pts.slice(0, revealed);
+  const baselineY = H - PAD.bottom;
+
+  const dPath = visiblePts.length
+    ? visiblePts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`).join(" ")
+    : "";
+  const lastPt = visiblePts[visiblePts.length - 1];
+  const areaPath =
+    visiblePts.length > 1
+      ? `${dPath} L ${lastPt.x} ${baselineY} L ${visiblePts[0].x} ${baselineY} Z`
+      : "";
 
   // y-axis ticks
   const max = Math.max(...VALUES) * 1.05;
@@ -51,6 +68,14 @@ export default function AnimatedChart() {
       PAD.top + (H - PAD.top - PAD.bottom) * (1 - (v - min) / (max - min));
     return { v: Math.round(v), y };
   });
+
+  // Build colored segments (visible only)
+  const segments = [];
+  for (let i = 0; i < visiblePts.length - 1; i += 1) {
+    const p = visiblePts[i];
+    const next = visiblePts[i + 1];
+    segments.push({ p, next, up: next.v >= p.v, idx: i });
+  }
 
   return (
     <section
@@ -102,11 +127,6 @@ export default function AnimatedChart() {
               aria-label="Gráfico de performance dos clientes ao longo dos 12 meses"
             >
               <defs>
-                <linearGradient id="chart-line" x1="0" x2="1">
-                  <stop offset="0%" stopColor="#10D981" />
-                  <stop offset="50%" stopColor="#3B82F6" />
-                  <stop offset="100%" stopColor="#EC4899" />
-                </linearGradient>
                 <linearGradient id="chart-area" x1="0" x2="0" y1="0" y2="1">
                   <stop offset="0%" stopColor="#10D981" stopOpacity="0.35" />
                   <stop offset="100%" stopColor="#10D981" stopOpacity="0" />
@@ -115,7 +135,7 @@ export default function AnimatedChart() {
 
               {/* Y grid */}
               {yTicks.map((t, i) => (
-                <g key={i}>
+                <g key={`y-${i}`}>
                   <line
                     x1={PAD.left}
                     x2={W - PAD.right}
@@ -128,8 +148,8 @@ export default function AnimatedChart() {
                     x={PAD.left - 12}
                     y={t.y + 4}
                     textAnchor="end"
-                    fill="#64748b"
-                    fontSize="11"
+                    fill="#475569"
+                    fontSize="10"
                     fontFamily="JetBrains Mono"
                   >
                     {t.v}
@@ -137,56 +157,60 @@ export default function AnimatedChart() {
                 </g>
               ))}
 
-              {/* Area */}
-              <motion.path
-                d={areaPath}
-                fill="url(#chart-area)"
-                initial={{ opacity: 0 }}
-                animate={inView ? { opacity: 1 } : {}}
-                transition={{ duration: 1.2, delay: 1.2 }}
+              {/* Baseline */}
+              <line
+                x1={PAD.left}
+                x2={W - PAD.right}
+                y1={baselineY}
+                y2={baselineY}
+                stroke="rgba(148,163,184,0.18)"
               />
 
-              {/* Base smooth line */}
-              <motion.path
-                d={dPath}
-                fill="none"
-                stroke="url(#chart-line)"
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                initial={{ pathLength: 0 }}
-                animate={inView ? { pathLength: 1 } : {}}
-                transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
-              />
+              {/* Animated area */}
+              {areaPath && (
+                <path
+                  d={areaPath}
+                  fill="url(#chart-area)"
+                  style={{ transition: "opacity .3s ease" }}
+                />
+              )}
 
-              {/* Per-segment colored overlays (green up, red down) */}
-              {segments.map((s, i) => (
-                <motion.line
-                  key={i}
+              {/* Colored segments (per up/down) */}
+              {segments.map((s) => (
+                <line
+                  key={s.idx}
                   x1={s.p.x}
                   y1={s.p.y}
                   x2={s.next.x}
                   y2={s.next.y}
                   stroke={s.up ? "#10D981" : "#F43F5E"}
-                  strokeWidth={s.up ? 2.5 : 3}
+                  strokeWidth={s.up ? 3 : 3.2}
                   strokeLinecap="round"
-                  initial={{ opacity: 0 }}
-                  animate={inView ? { opacity: s.up ? 0.85 : 1 } : {}}
-                  transition={{ delay: 2.2 + i * 0.05, duration: 0.4 }}
+                  strokeLinejoin="round"
+                  style={{
+                    filter: s.up
+                      ? "drop-shadow(0 0 6px rgba(16,217,129,0.35))"
+                      : "drop-shadow(0 0 6px rgba(244,63,94,0.35))",
+                  }}
                 />
               ))}
 
-              {/* Points with hover tooltips */}
-              {pts.map((p, i) => (
-                <g key={i} className="group">
+              {/* Points */}
+              {visiblePts.map((p, i) => (
+                <g key={`pt-${i}`}>
                   <circle
                     cx={p.x}
                     cy={p.y}
                     r={5}
                     fill="#0a0e1a"
-                    stroke="#10D981"
+                    stroke={
+                      i === 0
+                        ? "#10D981"
+                        : visiblePts[i].v >= visiblePts[i - 1].v
+                          ? "#10D981"
+                          : "#F43F5E"
+                    }
                     strokeWidth="2"
-                    className="cursor-pointer"
                   />
                   <circle
                     cx={p.x}
@@ -202,16 +226,20 @@ export default function AnimatedChart() {
                 </g>
               ))}
 
-              {/* X labels */}
+              {/* X labels — só aparecem conforme `revealed` */}
               {pts.map((p, i) => (
                 <text
                   key={`x-${i}`}
                   x={p.x}
                   y={H - PAD.bottom + 22}
                   textAnchor="middle"
-                  fill="#94a3b8"
-                  fontSize="12"
+                  fill="#475569"
+                  fontSize="11"
                   fontFamily="Inter"
+                  style={{
+                    opacity: i < revealed ? 1 : 0,
+                    transition: "opacity .35s ease",
+                  }}
                 >
                   {MONTHS[i]}
                 </text>
