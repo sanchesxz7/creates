@@ -1,11 +1,8 @@
-const LOGOS = [
-  "Nexora", "Velvix", "Orbital", "Quantum",
-  "Lumen", "Pulse", "Stratus", "Forte", "Atlas",
-  "Helix", "Vertex", "Zenith",
-];
+const LOGOS = ["Angel Doces", "Construfé", "Top Show"];
 
 export default function LogoMarquee() {
-  const items = [...LOGOS, ...LOGOS];
+  // Repete a lista para criar um loop contínuo no marquee
+  const items = [...LOGOS, ...LOGOS, ...LOGOS, ...LOGOS, ...LOGOS, ...LOGOS];
   return (
     <section className="py-12 border-y border-white/5 bg-[#0c1322]" data-testid="logo-marquee">
       <div className="container-x">
