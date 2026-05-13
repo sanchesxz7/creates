@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
+import { Play } from "lucide-react";
 import ComingSoonModal from "./ComingSoonModal";
 import { fadeInUp, staggerContainer, viewportOnce } from "../lib/animations";
 
@@ -16,42 +16,152 @@ const FILTERS = [
 
 const PROJECTS = [
   {
-    title: "Angel Doces — Ecossistema Digital",
+    title: "Angel Doces",
+    sub: "Ecossistema Digital · Confeitaria",
     cat: "Web",
-    metric: "+312% vendas",
-    color: "from-blue-500 via-cyan-400 to-pink-400",
+    metric: "+312% em vendas",
+    description:
+      "Funil de vendas reestruturado + audiovisual profissional + ecossistema digital completo.",
+    image: "/assets/case_angel.png",
+    imageBg: "#ffffff",
+    logo: "/assets/case_angel.png",
+    logoBg: "#ffffff",
+    accent: "#3b82f6",
   },
   {
-    title: "Construfé — Funil B2B",
+    title: "Construfé",
+    sub: "Funil B2B · Indústria",
     cat: "Tráfego",
-    metric: "+187% leads",
-    color: "from-cyan-400 via-blue-500 to-indigo-600",
+    metric: "+187% em leads",
+    description:
+      "Funil de qualificação automática + campanhas locais geo-segmentadas.",
+    image: "/assets/case_construfe.png",
+    imageBg: "#0F1729",
+    logo: "/assets/case_construfe.png",
+    logoBg: "#0F1729",
+    accent: "#38bdf8",
   },
   {
-    title: "Top Show — Tráfego + Audiovisual",
+    title: "Top Show",
+    sub: "Tráfego + Audiovisual · Eventos",
     cat: "Audiovisual",
-    metric: "+20% faturamento",
-    color: "from-red-500 via-rose-500 to-blue-500",
+    metric: "+20% em faturamento",
+    description:
+      "Tráfego pago multiplataforma + VSLs high-impact + calendário editorial.",
+    image: "/assets/case_topshow.png",
+    imageBg: "#0a050a",
+    logo: "/assets/case_topshow.png",
+    logoBg: "#0a050a",
+    accent: "#ef4444",
   },
   {
-    title: "Pulse — Bot WhatsApp + IA",
+    title: "Pulse",
+    sub: "Automação WhatsApp + IA",
     cat: "Automação",
     metric: "-58% custo SDR",
-    color: "from-amber-400 via-orange-500 to-red-500",
+    description:
+      "Chatbot multimodal com triagem por IA e integração com CRM em tempo real.",
+    svg: "/assets/logo_pulse.svg",
+    imageBg: "#0d1a12",
+    accent: "#4ade80",
   },
   {
-    title: "Vertex — Funil EdTech",
+    title: "Vertex",
+    sub: "Funil EdTech · Mobile",
     cat: "Mobile",
     metric: "ROAS 7,4x",
-    color: "from-violet-500 via-fuchsia-500 to-pink-500",
+    description:
+      "App nativo com onboarding gamificado e funil de conversão otimizado.",
+    svg: "/assets/logo_vertex.svg",
+    imageBg: "#0a1520",
+    accent: "#38bdf8",
   },
   {
-    title: "Forte — Editorial Social",
+    title: "Forte",
+    sub: "Editorial · Social Media",
     cat: "Social",
     metric: "+42k seguidores",
-    color: "from-cyan-400 via-blue-500 to-indigo-600",
+    description:
+      "Linha editorial sólida com 3 posts/dia, design premium e community management.",
+    svg: "/assets/logo_forte.svg",
+    imageBg: "#1a0f05",
+    accent: "#f97316",
   },
 ];
+
+function ProjectMedia({ project, eager }) {
+  // Logo grande centralizada quando não tem imagem real
+  if (project.svg) {
+    return (
+      <div
+        className="relative w-full h-[180px] grid place-items-center"
+        style={{ background: project.imageBg }}
+      >
+        <div
+          aria-hidden
+          className="absolute inset-0"
+          style={{
+            background: `radial-gradient(circle at 30% 20%, ${project.accent}33, transparent 60%)`,
+          }}
+        />
+        <img
+          src={project.svg}
+          alt={`Logo ${project.title}`}
+          width={88}
+          height={88}
+          loading={eager ? "eager" : "lazy"}
+          className="relative z-10 w-[88px] h-[88px]"
+        />
+      </div>
+    );
+  }
+  return (
+    <div
+      className="relative w-full h-[180px] overflow-hidden"
+      style={{ background: project.imageBg }}
+    >
+      <img
+        src={project.image}
+        alt={project.title}
+        loading={eager ? "eager" : "lazy"}
+        className="absolute inset-0 w-full h-full object-contain p-4"
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "linear-gradient(180deg, transparent 55%, rgba(10,14,26,0.55))",
+        }}
+      />
+    </div>
+  );
+}
+
+function LogoBadge({ project }) {
+  if (project.svg) {
+    return (
+      <img
+        src={project.svg}
+        alt=""
+        width={36}
+        height={36}
+        className="rounded-full border-2 border-[#0F1729]"
+        style={{ background: project.imageBg }}
+      />
+    );
+  }
+  return (
+    <img
+      src={project.logo}
+      alt=""
+      width={36}
+      height={36}
+      className="rounded-full border-2 border-[#0F1729] object-contain"
+      style={{ background: project.logoBg }}
+    />
+  );
+}
 
 export default function Portfolio() {
   const [filter, setFilter] = useState("Todos");
@@ -87,7 +197,10 @@ export default function Portfolio() {
           </motion.h2>
         </motion.div>
 
-        <div className="mt-10 flex flex-wrap gap-2" data-testid="portfolio-filters">
+        <div
+          className="mt-10 flex flex-wrap gap-2"
+          data-testid="portfolio-filters"
+        >
           {FILTERS.map((f) => (
             <button
               key={f}
@@ -109,7 +222,7 @@ export default function Portfolio() {
           className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"
         >
           {filtered.map((p, i) => (
-            <motion.button
+            <motion.article
               key={p.title}
               layout
               initial={{ opacity: 0, y: 30 }}
@@ -117,40 +230,48 @@ export default function Portfolio() {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.6, delay: (i % 6) * 0.05 }}
               whileHover={{ y: -6 }}
-              onClick={() => {
-                setSelected(p);
-                setOpen(true);
-              }}
-              className="group text-left rounded-2xl overflow-hidden border border-white/5 bg-[#0F1729]"
+              className="group rounded-2xl overflow-hidden border border-white/5 bg-[#0F1729] flex flex-col"
               data-testid={`project-${i}`}
             >
-              <div
-                className={`relative aspect-[4/3] bg-gradient-to-br ${p.color} overflow-hidden`}
-              >
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.25),transparent_60%)]" />
-                <div className="absolute inset-0 grid place-items-center">
-                  <div className="font-display text-3xl font-extrabold text-white drop-shadow">
-                    {p.title.split(" — ")[0]}
-                  </div>
-                </div>
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition grid place-items-center">
-                  <div className="opacity-0 group-hover:opacity-100 translate-y-3 group-hover:translate-y-0 transition flex items-center gap-2 px-4 py-2 rounded-full bg-white text-[#0a0e1a] font-semibold text-sm">
-                    Ver projeto <ExternalLink className="w-3.5 h-3.5" />
-                  </div>
+              <div className="relative">
+                <ProjectMedia project={p} eager={i === 0} />
+                {/* Logo badge no canto inferior esquerdo */}
+                <div className="absolute left-3 -bottom-4 z-20">
+                  <LogoBadge project={p} />
                 </div>
               </div>
-              <div className="p-5">
-                <div className="text-xs uppercase tracking-wider text-slate-400">
+
+              <div className="p-5 pt-6 flex-1 flex flex-col">
+                <div className="text-[11px] uppercase tracking-wider text-slate-400">
                   {p.cat}
                 </div>
                 <div className="mt-1 font-display text-lg font-bold text-white">
                   {p.title}
                 </div>
-                <div className="mt-2 text-sm text-gradient-green font-mono font-semibold">
+                <div className="text-xs text-slate-500 mt-0.5">{p.sub}</div>
+
+                <div
+                  className="mt-3 text-sm font-mono font-semibold"
+                  style={{ color: p.accent }}
+                >
                   {p.metric}
                 </div>
+                <p className="mt-2 text-sm text-slate-400 leading-relaxed flex-1">
+                  {p.description}
+                </p>
+
+                <button
+                  onClick={() => {
+                    setSelected(p);
+                    setOpen(true);
+                  }}
+                  className="mt-4 self-start inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-white text-sm hover:bg-white/[0.07] transition"
+                  data-testid={`project-video-${i}`}
+                >
+                  <Play className="w-3.5 h-3.5" /> Ver depoimento
+                </button>
               </div>
-            </motion.button>
+            </motion.article>
           ))}
         </motion.div>
       </div>
@@ -158,8 +279,10 @@ export default function Portfolio() {
       <ComingSoonModal
         open={open}
         onClose={() => setOpen(false)}
-        title={selected ? `${selected.title.split(" — ")[0]} · Em breve` : "Em breve"}
-        subtitle="A página completa deste projeto está sendo finalizada. Em breve você verá imagens, processo e resultados detalhados aqui."
+        title={
+          selected ? `Depoimento ${selected.title} · Em breve` : "Em breve"
+        }
+        subtitle="O depoimento em vídeo deste projeto está sendo finalizado. Em breve você poderá assisti-lo aqui."
       />
     </section>
   );

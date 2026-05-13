@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" role="img" aria-label="Forte">
+  <rect width="44" height="44" rx="10" fill="#1a0f05"/>
+  <path d="M22 6 L36 12 L36 24 C36 32 22 38 22 38 C22 38 8 32 8 24 L8 12 Z"
+    fill="none" stroke="#f97316" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

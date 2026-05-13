@@ -37,11 +37,13 @@ export default function AnimatedChart() {
     if (!inView) return;
     setRevealed(0);
     let i = 0;
+    // Animação total de ~5s: 5000ms / 12 pontos ≈ 416ms entre cada ponto
+    const INTERVAL = Math.round(5000 / VALUES.length);
     const id = setInterval(() => {
       i += 1;
       setRevealed(i);
       if (i >= VALUES.length) clearInterval(id);
-    }, 220);
+    }, INTERVAL);
     return () => clearInterval(id);
   }, [inView]);
 
@@ -175,9 +177,9 @@ export default function AnimatedChart() {
                 />
               )}
 
-              {/* Colored segments (per up/down) */}
+              {/* Colored segments (per up/down) — cada segmento desenha-se em ~380ms */}
               {segments.map((s) => (
-                <line
+                <motion.line
                   key={s.idx}
                   x1={s.p.x}
                   y1={s.p.y}
@@ -187,6 +189,9 @@ export default function AnimatedChart() {
                   strokeWidth={s.up ? 3 : 3.2}
                   strokeLinecap="round"
                   strokeLinejoin="round"
+                  initial={{ pathLength: 0, opacity: 0.4 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{ duration: 0.38, ease: [0.65, 0, 0.35, 1] }}
                   style={{
                     filter: s.up
                       ? "drop-shadow(0 0 6px rgba(16,217,129,0.35))"

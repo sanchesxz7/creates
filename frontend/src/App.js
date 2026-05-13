@@ -21,6 +21,7 @@ import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import StickyWhatsAppMobile from "@/components/StickyWhatsAppMobile";
 import ExitIntent from "@/components/ExitIntent";
+import DiagnosticPopup from "@/components/DiagnosticPopup";
 import ThankYou from "@/pages/ThankYou";
 import CaseStudy from "@/pages/CaseStudy";
 import Blog from "@/pages/Blog";
@@ -73,6 +74,7 @@ function Landing() {
       <WhatsAppFloat />
       <StickyWhatsAppMobile />
       <ExitIntent />
+      <DiagnosticPopup />
     </div>
   );
 }

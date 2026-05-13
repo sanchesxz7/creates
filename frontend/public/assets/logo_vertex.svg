@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" role="img" aria-label="Vertex">
+  <rect width="44" height="44" rx="10" fill="#0a1520"/>
+  <polygon points="22,6 38,36 6,36" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="22" cy="6" r="3" fill="#38bdf8"/>
+</svg>
